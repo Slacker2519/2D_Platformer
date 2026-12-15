@@ -40,7 +40,7 @@ public class PlayerVisual : MonoBehaviour
         _animator.SetBool(CrouchHash, _player.IsCrouching);
     }
 
-    private void Flip(int direction)
+    private void Flip(float direction)
     {
         _spriteRenderer.flipX = direction < 0;
     }

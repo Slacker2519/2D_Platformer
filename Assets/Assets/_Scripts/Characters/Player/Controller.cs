@@ -4,43 +4,57 @@ using UnityEngine.InputSystem;
 
 public class Controller : MonoBehaviour
 {
-    public int MoveInput { get; private set; }
+    private PlayerInput _playerInput;
+    
+    public float MoveInput { get; private set; }
 
     public event Action OnJumpPressed;
-    public event Action<int> OnFaceDirectionChanged;
+    public event Action OnJumpRelease;
+    public event Action<float> OnFaceDirectionChanged;
     public event Action<bool> OnCrouchChanged;
 
     private bool _crouchHeld;
-
     private int _facing = 1;
+
+    private void Awake()
+    {
+        _playerInput = new PlayerInput();
+    }
+
+    private void OnEnable()
+    {
+        _playerInput.Player.Enable();
+
+        _playerInput.Player.Jump.performed += OnJump;
+        _playerInput.Player.Jump.canceled += OnJumpCancel;
+        _playerInput.Player.Crouch.performed += OnCrouchStart;
+        _playerInput.Player.Crouch.canceled += OnCrouchEnd;
+    }
 
     private void Update()
     {
-        GetInput();
-    }
-    
-    private void GetInput()
-    {
-        MoveInput = 0;
-        if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed) 
-            MoveInput = 1;
-        else if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed) 
-            MoveInput = -1;
+        MoveInput = _playerInput.Player.Move.ReadValue<float>();
 
-        if (MoveInput != 0 && MoveInput != _facing)
+        int dir = MoveInput > 0.01f ? 1 : MoveInput < -0.01f ? -1 : 0;
+        if (dir != 0 && dir != _facing)
         {
-            _facing = MoveInput;
+            _facing = dir;
             OnFaceDirectionChanged?.Invoke(_facing);
         }
-        
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-            OnJumpPressed?.Invoke();
+    }
 
-        bool crouchHeld = Keyboard.current.ctrlKey.isPressed || Keyboard.current.cKey.isPressed;
-        if (crouchHeld != _crouchHeld)
-        {
-            _crouchHeld = crouchHeld;
-            OnCrouchChanged?.Invoke(_crouchHeld);
-        }
+    private void OnJump(InputAction.CallbackContext ctx) => OnJumpPressed?.Invoke();
+    private void OnJumpCancel(InputAction.CallbackContext ctx) => OnJumpRelease?.Invoke();
+    private void OnCrouchStart(InputAction.CallbackContext ctx) => OnCrouchChanged?.Invoke(true);
+    private void  OnCrouchEnd(InputAction.CallbackContext ctx)  => OnCrouchChanged?.Invoke(false);
+
+    private void OnDisable()
+    {
+        _playerInput.Player.Jump.performed -= OnJump;
+        _playerInput.Player.Jump.canceled -= OnJumpCancel;
+        _playerInput.Player.Crouch.performed -= OnCrouchStart;
+        _playerInput.Player.Crouch.canceled -= OnCrouchEnd;
+
+        _playerInput.Player.Enable();
     }
 }

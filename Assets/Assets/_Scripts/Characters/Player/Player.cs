@@ -58,7 +58,7 @@ public class Player : MonoBehaviour
         Move(_controller.MoveInput);
     }
 
-    private void Move(int input)
+    private void Move(float input)
     {
         _rigidbody2D.linearVelocity = new Vector2(input * _applySpeed, _rigidbody2D.linearVelocityY);
     }
@@ -116,8 +116,8 @@ public class Player : MonoBehaviour
     
     private void OnDrawGizmosSelected()
     {
-        // groundcheck cast
         Gizmos.color = Color.red;
+        // groundcheck cast
         Gizmos.DrawWireCube(
             transform.position + Vector3.down * _groundCheckDistance,
             _groundBoxSize
