@@ -7,8 +7,10 @@ public class Controller : MonoBehaviour
     public int MoveInput { get; private set; }
 
     public event Action OnJumpPressed;
-    public event Action OnJumpReleased;
     public event Action<int> OnFaceDirectionChanged;
+    public event Action<bool> OnCrouchChanged;
+
+    private bool _crouchHeld;
 
     private int _facing = 1;
 
@@ -33,7 +35,12 @@ public class Controller : MonoBehaviour
         
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             OnJumpPressed?.Invoke();
-        else 
-            OnJumpReleased?.Invoke();
+
+        bool crouchHeld = Keyboard.current.ctrlKey.isPressed || Keyboard.current.cKey.isPressed;
+        if (crouchHeld != _crouchHeld)
+        {
+            _crouchHeld = crouchHeld;
+            OnCrouchChanged?.Invoke(_crouchHeld);
+        }
     }
 }
