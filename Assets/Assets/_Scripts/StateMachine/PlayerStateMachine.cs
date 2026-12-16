@@ -1,0 +1,131 @@
+using System;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+public class PlayerStateMachine : MonoBehaviour
+{
+    private Rigidbody2D _rigidbody2D;
+    private Controller _controller;
+
+    [Header("Movement")]
+    [SerializeField] private float _runSpeed = 5f;
+    [SerializeField] private float _jumpForce = 13f;
+    [SerializeField] private float _jumpBufferTime = .1f;
+    
+    [Header("Ground Check")]
+    [SerializeField] private float _groundCheckSize = .5f;
+    [SerializeField] private float _groundCheckDistance = .05f;
+    [SerializeField] private LayerMask _groundLayer;
+    private const float GroundCheckHeight = .1f;
+    
+    [Header("Crouch")] 
+    [SerializeField] private float _ceilingCastWidth;
+    [SerializeField] private float _ceilingCastHeight;
+    [SerializeField] private float _ceilingCastOffset;
+    [SerializeField] private float _rollSpeed = 6f;
+
+    private float _applySpeed;
+    private float _jumpBufferTimer;
+    private bool _isGrounded;
+    private bool _noCeiling;
+    private bool _crouchPressed;
+    private bool _isCrouching;
+    
+    public bool IsCrouching => _isCrouching;
+    private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
+    private Vector2 _ceilingBoxSize => new Vector2(_ceilingCastWidth, _ceilingCastHeight);
+    public Vector2 Velocity => _rigidbody2D.linearVelocity;
+
+    private PlayerBaseState _currentState;
+    private PlayerStateFactory _states;
+
+    public Rigidbody2D Rigidbody => _rigidbody2D;
+    public Controller Controller => _controller;
+    public Rigidbody2D Rigidbody2D => _rigidbody2D;
+    public PlayerBaseState CurrentState { get => _currentState; set => _currentState = value; }
+    public bool IsGrounded => _isGrounded;
+    public bool JumpRequested => _jumpBufferTimer > 0f;
+    public float JumpForce => _jumpForce;
+    public float RunSpeed => _runSpeed;
+    public float RollSpeed => _rollSpeed;
+
+    private void Awake()
+    {
+        Application.targetFrameRate = 120;
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+        _controller = GetComponent<Controller>();
+        _states = new PlayerStateFactory(this);
+        _currentState = _states.Grounded();
+        _currentState.EnterState();
+    }
+
+    private void OnEnable()
+    {
+        _controller.OnJumpPressed += HandleJumpPressed;
+        _controller.OnCrouchChanged += OnPressingCrouch;
+    }
+
+    private void FixedUpdate()
+    {
+        _jumpBufferTimer -= Time.fixedDeltaTime;
+        
+        CheckGrounded();
+        CheckCeiling();
+        CanCrouch();
+        _currentState.UpdateStates();
+    }
+    
+    private void CheckGrounded()
+    {
+        RaycastHit2D hit = Physics2D.BoxCast(
+            transform.position, 
+            _groundBoxSize, 
+            0f, 
+            Vector2.down, 
+            _groundCheckDistance, 
+            _groundLayer
+        );
+        
+        _isGrounded = hit.collider != null;
+    }
+    
+    private void CheckCeiling()
+    {
+        RaycastHit2D hit = Physics2D.BoxCast(
+            transform.position,
+            _ceilingBoxSize,
+            0f,
+            Vector2.up,
+            _ceilingCastOffset,
+            _groundLayer
+        );
+        
+        _noCeiling = hit.collider == null;
+    }
+
+    private void CanCrouch()
+    {
+        if (!_isGrounded)
+        {
+            _isCrouching = false;
+            return;
+        }
+
+        if (_crouchPressed || !_noCeiling)
+            _isCrouching = true;
+        else
+            _isCrouching = false;
+    }
+    
+    private void OnPressingCrouch(bool crouch) => _crouchPressed = crouch;
+
+    private void HandleJumpPressed() => _jumpBufferTimer = _jumpBufferTime;
+    
+    public void ConsumeJump() => _jumpBufferTimer = 0f;
+    
+    private void OnDisable()
+    {
+        _controller.OnJumpPressed -= HandleJumpPressed;
+        _controller.OnCrouchChanged -= OnPressingCrouch;
+    }
+}

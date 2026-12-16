@@ -9,7 +9,6 @@ public class Player : MonoBehaviour
     private Rigidbody2D _rigidbody2D;
     private Controller _controller;
 
-    [FormerlySerializedAs("_speed")]
     [Header("Movement")]
     [SerializeField] private float _runSpeed = 5f;
     [SerializeField] private float _jumpForce = 13f;

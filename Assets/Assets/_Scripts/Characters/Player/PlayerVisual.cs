@@ -6,6 +6,7 @@ public class PlayerVisual : MonoBehaviour
 {
     private Controller _controller;
     private Player _player;
+    private PlayerStateMachine _playerStateMachine;
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
     
@@ -18,6 +19,7 @@ public class PlayerVisual : MonoBehaviour
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+        _playerStateMachine = GetComponentInParent<PlayerStateMachine>();
         _player = GetComponentInParent<Player>();
         _controller = GetComponentInParent<Controller>();
     }
@@ -34,10 +36,10 @@ public class PlayerVisual : MonoBehaviour
 
     private void UpdateAnimation()
     {
-        _animator.SetFloat(SpeedHash, Mathf.Abs(_player.Velocity.x));
-        _animator.SetFloat(VerticalVelocityHash, _player.Velocity.y);
-        _animator.SetBool(GroundedHash, _player.IsGrounded);
-        _animator.SetBool(CrouchHash, _player.IsCrouching);
+        _animator.SetFloat(SpeedHash, Mathf.Abs(_playerStateMachine.Velocity.x));
+        _animator.SetFloat(VerticalVelocityHash, _playerStateMachine.Velocity.y);
+        _animator.SetBool(GroundedHash, _playerStateMachine.IsGrounded);
+        _animator.SetBool(CrouchHash, _playerStateMachine.IsCrouching);
     }
 
     private void Flip(float direction)

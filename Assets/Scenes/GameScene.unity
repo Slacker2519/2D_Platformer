@@ -251,7 +251,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.2, y: -0.26999977, z: -10}
+  m_LocalPosition: {x: -3.2, y: -0.28399977, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -454,6 +454,7 @@ GameObject:
   - component: {fileID: 1044253445}
   - component: {fileID: 1044253443}
   - component: {fileID: 1044253446}
+  - component: {fileID: 1044253447}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -470,7 +471,7 @@ Transform:
   m_GameObject: {fileID: 1044253441}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.2, y: -0.27, z: 0}
+  m_LocalPosition: {x: -3.2, y: -0.284, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -484,12 +485,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1044253441}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 947da4ac2d050d04b97c562e245a0aa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  _runSpeed: 5
+  _runSpeed: 6
   _jumpForce: 13
   _groundCheckSize: 1
   _groundCheckDistance: 0.75
@@ -499,7 +500,7 @@ MonoBehaviour:
   _ceilingCastWidth: 0.7
   _ceilingCastHeight: 0.5
   _ceilingCastOffset: 0.4
-  _rollingSpeed: 7
+  _rollingSpeed: 8
 --- !u!50 &1044253445
 Rigidbody2D:
   serializedVersion: 5
@@ -539,6 +540,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5db03d3ef1485c34fa2881868ea7685b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Controller
+--- !u!114 &1044253447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1044253441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eefedc7f8eeaf542acb07304449a026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
+  _runSpeed: 6
+  _jumpForce: 13
+  _jumpBufferTime: 0.1
+  _groundCheckSize: 1
+  _groundCheckDistance: 0.75
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  _ceilingCastWidth: 0.7
+  _ceilingCastHeight: 0.5
+  _ceilingCastOffset: 0.4
+  _rollingSpeed: 8
 --- !u!1 &1044948029
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,8 +761,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.034200788, y: -0.13}
-  m_Radius: 0.5375483
+  m_Offset: {x: 0.0063682795, y: -0.13744777}
+  m_Radius: 0.55342853
 --- !u!61 &1119561561
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -870,7 +895,7 @@ TilemapRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0.0625, y: 0.0625, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 32
   m_MaxFrameAge: 64
   m_SortOrder: 0
@@ -1143,6 +1168,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 8a0d6e805b6e2b6449ea22b5dca00c1f, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: c0d0bd6b2eec23e42afbcdd7e652fce1, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 24
@@ -1150,6 +1178,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 5778961287088506303, guid: e1254b67aa001c84fa24414d653b2a3d, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 8758155216525550727, guid: e1254b67aa001c84fa24414d653b2a3d, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25
@@ -1178,7 +1209,7 @@ Tilemap:
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -10, y: -3, z: 0}
-  m_Size: {x: 20, y: 4, z: 1}
+  m_Size: {x: 20, y: 5, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -1277,44 +1308,44 @@ CompositeCollider2D:
   m_ColliderPaths:
   - m_Collider: {fileID: 1764707192}
     m_ColliderPaths:
-    - - X: 40625000
-        Y: 10625000
-      - X: 29375000
-        Y: 10625000
-      - X: 29375000
-        Y: -625000
-      - X: 40625000
-        Y: -625000
-    - - X: 100625000
-        Y: 10625000
-      - X: 89375000
-        Y: 10625000
-      - X: 89375000
-        Y: -9375000
-      - X: -89375000
-        Y: -9375000
-      - X: -89375000
-        Y: 10625000
-      - X: -100625000
-        Y: 10625000
-      - X: -100625000
-        Y: -20625000
-      - X: 100625000
-        Y: -20625000
+    - - X: 100000000
+        Y: 10000000
+      - X: 90000000
+        Y: 10000000
+      - X: 90000000
+        Y: -10000000
+      - X: -90000000
+        Y: -10000000
+      - X: -90000000
+        Y: 10000000
+      - X: -100000000
+        Y: 10000000
+      - X: -100000000
+        Y: -20000000
+      - X: 100000000
+        Y: -20000000
+    - - X: 40000000
+        Y: 9687500
+      - X: 30000000
+        Y: 9687500
+      - X: 30000000
+        Y: 312500
+      - X: 40000000
+        Y: 312500
   m_CompositePaths:
     m_Paths:
-    - - {x: 10.06247, y: -2.0625}
-      - {x: 10.06247, y: 1.0625}
-      - {x: 8.9375, y: 1.0624707}
-      - {x: 8.93747, y: -0.9375}
-      - {x: -8.9375, y: -0.9374706}
-      - {x: -8.93753, y: 1.0625}
-      - {x: -10.0625, y: 1.0624707}
-      - {x: -10.06247, y: -2.0625}
-    - - {x: 4.062471, y: -0.0625}
-      - {x: 4.062471, y: 1.0625}
-      - {x: 2.9375, y: 1.0624707}
-      - {x: 2.9375293, y: -0.0625}
+    - - {x: 9.99997, y: -2}
+      - {x: 9.99997, y: 1}
+      - {x: 9, y: 0.99997073}
+      - {x: 8.99997, y: -1}
+      - {x: -9, y: -0.9999706}
+      - {x: -9.00003, y: 1}
+      - {x: -10, y: 0.99997073}
+      - {x: -9.99997, y: -2}
+    - - {x: 3.999971, y: 0.03125}
+      - {x: 3.999971, y: 0.96875}
+      - {x: 3, y: 0.96872073}
+      - {x: 3.0000293, y: 0.03125}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -1447,7 +1478,7 @@ Transform:
   m_GameObject: {fileID: 1790504977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.2, y: -0.26999977, z: -10}
+  m_LocalPosition: {x: -3.2, y: -0.28399977, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

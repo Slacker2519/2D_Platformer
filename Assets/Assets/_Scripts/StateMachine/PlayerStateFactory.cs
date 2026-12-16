@@ -1,0 +1,65 @@
+using System.Collections.Generic;
+
+enum PlayerStates
+{
+    Grounded,
+    Jump,
+    Idle,
+    Run,
+    Crouch,
+    Roll,
+    Fall,
+}
+
+public class PlayerStateFactory
+{
+    private PlayerStateMachine _context;
+    private Dictionary<PlayerStates, PlayerBaseState> _states = new Dictionary<PlayerStates, PlayerBaseState>();
+
+    public PlayerStateFactory(PlayerStateMachine currentContext)
+    {
+        _context = currentContext;
+        _states[PlayerStates.Grounded] = new PlayerGroundedState(_context, this);
+        _states[PlayerStates.Jump] = new PlayerJumpState(_context, this);
+        _states[PlayerStates.Fall] = new PlayerFallState(_context, this);
+        _states[PlayerStates.Idle] = new PlayerIdleState(_context, this);
+        _states[PlayerStates.Run] = new PlayerRunState(_context, this);
+        _states[PlayerStates.Crouch] = new PlayerCrouchState(_context, this);
+        _states[PlayerStates.Roll] = new PlayerRollState(_context, this);
+    }
+
+    public PlayerBaseState Grounded()
+    {
+        return _states[PlayerStates.Grounded];
+    }
+
+    public PlayerBaseState Jump()
+    {
+        return _states[PlayerStates.Jump];
+    }
+
+    public PlayerBaseState Idle()
+    {
+        return _states[PlayerStates.Idle];
+    }
+
+    public PlayerBaseState Run()
+    {
+        return _states[PlayerStates.Run];
+    }
+
+    public PlayerBaseState Crouch()
+    {
+        return _states[PlayerStates.Crouch];
+    }
+
+    public PlayerBaseState Roll()
+    {
+        return _states[PlayerStates.Roll];
+    }
+
+    public PlayerBaseState Fall()
+    {
+        return _states[PlayerStates.Fall];
+    }
+}
