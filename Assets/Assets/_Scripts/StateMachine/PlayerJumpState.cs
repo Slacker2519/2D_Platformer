@@ -12,7 +12,9 @@ public class PlayerJumpState : PlayerBaseState
     {
         Debug.Log("Entered PlayerJumpState");
         InitializeSubState();
+        _CurrentSubState?.EnterState();
         OnJump();
+        PlayAnimation(PlayerStates.Jump);
     }
     
     public override void InitializeSubState()

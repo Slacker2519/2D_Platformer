@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-enum PlayerStates
+public enum PlayerStates
 {
     Grounded,
     Jump,

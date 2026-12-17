@@ -8,12 +8,14 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState()
     {
         Debug.Log("Entering PlayerIdleState");
+        PlayAnimation(PlayerStates.Idle);
     }
     
     public override void InitializeSubState() { }
     
     public override void UpdateState()
     {
+        _Ctx.Rigidbody2D.linearVelocityX = 0f;
         CheckSwitchStates();
     }
     

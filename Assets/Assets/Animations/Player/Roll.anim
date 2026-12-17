@@ -65,7 +65,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.0969674
+        value: -0.05
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -197,7 +197,7 @@ AnimationClip:
     - time: 0.42857143
       value: {fileID: -5854508680906126570, guid: 8bc9c9f1d8957f348b428081641e9adb, type: 3}
     attribute: m_Sprite
-    path: 
+    path: PlayerVisual
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -219,7 +219,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     - serializedVersion: 2
-      path: 0
+      path: 3240018187
       attribute: 0
       script: {fileID: 0}
       typeID: 212
@@ -372,7 +372,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.0969674
+        value: -0.05
         inSlope: 0
         outSlope: 0
         tangentMode: 136

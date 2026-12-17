@@ -24,6 +24,8 @@ public class PlayerStateMachine : MonoBehaviour
     [SerializeField] private float _ceilingCastOffset;
     [SerializeField] private float _rollSpeed = 6f;
 
+    private PlayerBaseState _currentState;
+    private PlayerStateFactory _states;
     private float _applySpeed;
     private float _jumpBufferTimer;
     private bool _isGrounded;
@@ -35,11 +37,6 @@ public class PlayerStateMachine : MonoBehaviour
     private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
     private Vector2 _ceilingBoxSize => new Vector2(_ceilingCastWidth, _ceilingCastHeight);
     public Vector2 Velocity => _rigidbody2D.linearVelocity;
-
-    private PlayerBaseState _currentState;
-    private PlayerStateFactory _states;
-
-    public Rigidbody2D Rigidbody => _rigidbody2D;
     public Controller Controller => _controller;
     public Rigidbody2D Rigidbody2D => _rigidbody2D;
     public PlayerBaseState CurrentState { get => _currentState; set => _currentState = value; }
@@ -49,20 +46,26 @@ public class PlayerStateMachine : MonoBehaviour
     public float RunSpeed => _runSpeed;
     public float RollSpeed => _rollSpeed;
 
+    public event Action<PlayerStates> OnAnimationChanged;
+
     private void Awake()
     {
         Application.targetFrameRate = 120;
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _controller = GetComponent<Controller>();
         _states = new PlayerStateFactory(this);
-        _currentState = _states.Grounded();
-        _currentState.EnterState();
     }
 
     private void OnEnable()
     {
         _controller.OnJumpPressed += HandleJumpPressed;
         _controller.OnCrouchChanged += OnPressingCrouch;
+    }
+
+    private void Start()
+    {
+        _currentState = _states.Grounded();
+        _currentState.EnterState();
     }
 
     private void FixedUpdate()
@@ -122,6 +125,24 @@ public class PlayerStateMachine : MonoBehaviour
     private void HandleJumpPressed() => _jumpBufferTimer = _jumpBufferTime;
     
     public void ConsumeJump() => _jumpBufferTimer = 0f;
+    
+    public void SetAnimation(PlayerStates state) => OnAnimationChanged?.Invoke(state);
+    
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        // groundcheck cast
+        Gizmos.DrawWireCube(
+            transform.position + Vector3.down * _groundCheckDistance,
+            _groundBoxSize
+        );
+        
+        // ceilingcheck cast
+        Gizmos.DrawWireCube(
+            transform.position + Vector3.up * _ceilingCastOffset,
+            _ceilingBoxSize
+        );
+    }
     
     private void OnDisable()
     {

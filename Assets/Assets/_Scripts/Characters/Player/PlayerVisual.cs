@@ -1,54 +1,52 @@
 using System;
 using UnityEngine;
+using UnityEngine.Playables;
 
-[RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
 public class PlayerVisual : MonoBehaviour
 {
+    private PlayerStateMachine _player;
     private Controller _controller;
-    private Player _player;
-    private PlayerStateMachine _playerStateMachine;
-    private SpriteRenderer _spriteRenderer;
     private Animator _animator;
-    
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    private static readonly int GroundedHash = Animator.StringToHash("Grounded");
-    private static readonly int VerticalVelocityHash = Animator.StringToHash("VerticalVelocity");
-    private static readonly int CrouchHash = Animator.StringToHash("Crouching");
+    private SpriteRenderer _spriteRenderer;
+    private PlayerStates _currentState = (PlayerStates)(-1);
     
     private void Awake()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();
-        _animator = GetComponent<Animator>();
-        _playerStateMachine = GetComponentInParent<PlayerStateMachine>();
-        _player = GetComponentInParent<Player>();
+        _player = GetComponentInParent<PlayerStateMachine>();
         _controller = GetComponentInParent<Controller>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponentInParent<Animator>();
     }
 
     private void OnEnable()
     {
+        _player.OnAnimationChanged += Play;
         _controller.OnFaceDirectionChanged += Flip;
     }
 
-    private void Update()
+    private static readonly int[] StateHashes = BuildHashes();
+
+    private static int[] BuildHashes()
     {
-        UpdateAnimation();
+        var names = System.Enum.GetNames(typeof(PlayerStates));
+        var hashes = new int[names.Length];
+        for (int i = 0; i < names.Length; i++)
+            hashes[i] = Animator.StringToHash(names[i]);
+        return hashes;
     }
 
-    private void UpdateAnimation()
+    private void Play(PlayerStates state)
     {
-        _animator.SetFloat(SpeedHash, Mathf.Abs(_playerStateMachine.Velocity.x));
-        _animator.SetFloat(VerticalVelocityHash, _playerStateMachine.Velocity.y);
-        _animator.SetBool(GroundedHash, _playerStateMachine.IsGrounded);
-        _animator.SetBool(CrouchHash, _playerStateMachine.IsCrouching);
+        if (state == _currentState) return;
+        _currentState = state;
+        _animator.Play(StateHashes[(int)state]);
     }
 
-    private void Flip(float direction)
-    {
-        _spriteRenderer.flipX = direction < 0;
-    }
+    private void Flip(float direction) => _spriteRenderer.flipX = direction < 0;
 
     private void OnDisable()
     {
+        _player.OnAnimationChanged -= Play;
         _controller.OnFaceDirectionChanged -= Flip;
     }
 }

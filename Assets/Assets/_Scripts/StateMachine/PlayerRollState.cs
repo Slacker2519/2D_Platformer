@@ -8,6 +8,7 @@ public class PlayerRollState : PlayerBaseState
     public override void EnterState()
     {
         Debug.Log("Entering PlayerRollState");
+        PlayAnimation(PlayerStates.Roll);
     }
     
     public override void InitializeSubState()

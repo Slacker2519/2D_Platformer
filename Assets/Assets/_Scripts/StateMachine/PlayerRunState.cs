@@ -8,6 +8,7 @@ public class PlayerRunState : PlayerBaseState
     public override void EnterState()
     {
         Debug.Log("Entering PlayerRunState");
+        PlayAnimation(PlayerStates.Run);
     }
     
     public override void InitializeSubState()

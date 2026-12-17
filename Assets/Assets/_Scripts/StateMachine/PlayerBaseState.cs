@@ -73,4 +73,10 @@ public abstract class PlayerBaseState
         
         newState.EnterState();
     }
+
+    protected void PlayAnimation(PlayerStates state)
+    {
+        if (!_isRootState && !(_currentSuperState is PlayerGroundedState)) return;
+        _ctx.SetAnimation(state);
+    }
 }

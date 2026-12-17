@@ -12,6 +12,7 @@ public class PlayerGroundedState : PlayerBaseState
     {
         Debug.Log("Entered PlayerGroundedState");
         InitializeSubState();
+        _CurrentSubState?.EnterState();
     }
     
     public override void InitializeSubState()

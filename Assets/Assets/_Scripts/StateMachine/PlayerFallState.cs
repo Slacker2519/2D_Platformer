@@ -12,6 +12,8 @@ public class PlayerFallState : PlayerBaseState
     {
         Debug.Log("Entered PlayerFallState");
         InitializeSubState();
+        _CurrentSubState?.EnterState();
+        PlayAnimation(PlayerStates.Fall);
     }
     
     public override void InitializeSubState()
