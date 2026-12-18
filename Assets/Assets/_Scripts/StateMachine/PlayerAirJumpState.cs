@@ -1,0 +1,54 @@
+using UnityEngine;
+
+public class PlayerAirJumpState : PlayerBaseState
+{
+    public PlayerAirJumpState(PlayerStateMachine currentContext, PlayerStateFactory playerStateFactory)
+        : base(currentContext, playerStateFactory)
+    {
+        _IsRootState = true;
+    }
+
+    public override void EnterState()
+    {
+        Debug.Log(("Entered PlayerAirJumpState"));
+        InitializeSubState();
+        _CurrentSubState?.EnterState();
+        _Ctx.CurrentAirJumpNumber -= 1;
+        OnJump();
+        PlayAnimation(PlayerStates.Roll);
+    }
+
+    public override void InitializeSubState()
+    {
+        if (_Ctx.Controller.MoveInput == 0f) 
+            SetSubState(_Factory.Idle());
+        else if (Mathf.Abs(_Ctx.Controller.MoveInput) > 0.01f)
+            SetSubState(_Factory.Run());
+    }
+
+    public override void UpdateState()
+    {
+        CheckSwitchStates();
+    }
+
+    public override void CheckSwitchStates()
+    {
+        if (_Ctx.Rigidbody2D.linearVelocity.y <= 0f)
+            SwitchState(_Factory.Fall());
+        else if (Mathf.Abs(_Ctx.Rigidbody2D.linearVelocity.y) == 0f && _Ctx.IsGrounded)
+            SwitchState(_Factory.Grounded());
+    }
+
+    public override void ExitState()
+    {
+        Debug.Log("Exited PlayerAirJumpState");
+        _CurrentSubState?.ExitState();
+        _CurrentSubState = null;
+    }
+    
+    private void OnJump()
+    {
+        Vector2 v = _Ctx.Rigidbody2D.linearVelocity;
+        _Ctx.Rigidbody2D.linearVelocity = new Vector2(v.x, _Ctx.JumpForce);
+    }
+}

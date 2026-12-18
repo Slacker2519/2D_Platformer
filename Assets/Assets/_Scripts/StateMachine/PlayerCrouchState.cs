@@ -11,8 +11,6 @@ public class PlayerCrouchState : PlayerBaseState
         PlayAnimation(PlayerStates.Crouch);
     }
     
-    public override void InitializeSubState() { }
-    
     public override void UpdateState()
     {
         _Ctx.Rigidbody2D.linearVelocityX = 0f;

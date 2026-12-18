@@ -11,11 +11,6 @@ public class PlayerRunState : PlayerBaseState
         PlayAnimation(PlayerStates.Run);
     }
     
-    public override void InitializeSubState()
-    {
-        
-    }
-    
     public override void UpdateState()
     {
         _Ctx.Rigidbody2D.linearVelocity = new Vector2(

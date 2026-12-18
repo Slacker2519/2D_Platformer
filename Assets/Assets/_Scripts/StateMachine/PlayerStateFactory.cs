@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 public enum PlayerStates
 {
+    None,
     Grounded,
     Jump,
     Idle,
@@ -9,6 +10,8 @@ public enum PlayerStates
     Crouch,
     Roll,
     Fall,
+    AirJump,
+    Dash,
 }
 
 public class PlayerStateFactory
@@ -26,6 +29,8 @@ public class PlayerStateFactory
         _states[PlayerStates.Run] = new PlayerRunState(_context, this);
         _states[PlayerStates.Crouch] = new PlayerCrouchState(_context, this);
         _states[PlayerStates.Roll] = new PlayerRollState(_context, this);
+        _states[PlayerStates.AirJump] = new PlayerAirJumpState(_context, this);
+        _states[PlayerStates.Dash] = new PlayerDashState(_context, this);
     }
 
     public PlayerBaseState Grounded()
@@ -61,5 +66,15 @@ public class PlayerStateFactory
     public PlayerBaseState Fall()
     {
         return _states[PlayerStates.Fall];
+    }
+
+    public PlayerBaseState AirJump()
+    {
+        return _states[PlayerStates.AirJump];
+    }
+
+    public PlayerBaseState Dash()
+    {
+        return _states[PlayerStates.Dash];
     }
 }

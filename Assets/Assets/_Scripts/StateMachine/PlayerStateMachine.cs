@@ -6,34 +6,45 @@ public class PlayerStateMachine : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
     private Controller _controller;
+    private PlayerBaseState _currentState;
+    private PlayerStateFactory _states;
 
     [Header("Movement")]
     [SerializeField] private float _runSpeed = 5f;
     [SerializeField] private float _jumpForce = 13f;
     [SerializeField] private float _jumpBufferTime = .1f;
+    [SerializeField] private float _gravityScale = 4f;
+    private float _applySpeed;
+    private float _jumpBufferTimer;
     
     [Header("Ground Check")]
     [SerializeField] private float _groundCheckSize = .5f;
     [SerializeField] private float _groundCheckDistance = .05f;
     [SerializeField] private LayerMask _groundLayer;
     private const float GroundCheckHeight = .1f;
+    private bool _isGrounded;
     
     [Header("Crouch")] 
     [SerializeField] private float _ceilingCastWidth;
     [SerializeField] private float _ceilingCastHeight;
     [SerializeField] private float _ceilingCastOffset;
     [SerializeField] private float _rollSpeed = 6f;
-
-    private PlayerBaseState _currentState;
-    private PlayerStateFactory _states;
-    private float _applySpeed;
-    private float _jumpBufferTimer;
-    private readonly int _jumpNumber = 2;
-    private int _currentJumpNumber;
-    private bool _isGrounded;
     private bool _noCeiling;
     private bool _crouchPressed;
     private bool _isCrouching;
+
+    [Header("Air Jump")]
+    [SerializeField] private int _airJumpNumber = 1;
+    private int _currentAirJumpNumber;
+    
+    [Header("Dash")]
+    [SerializeField] private float _dashSpeed = 20f;
+    [SerializeField] private float _dashDuration = .5f;
+    [SerializeField] private float _dashCooldown = .5f;
+    [SerializeField] private int _dashNumber = 1;
+    private int _currentDashNumber;
+    private float _dashReadyTime;
+    private bool _isDashPressed;
     
     public bool IsCrouching => _isCrouching;
     private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
@@ -42,17 +53,27 @@ public class PlayerStateMachine : MonoBehaviour
     public Rigidbody2D Rigidbody2D => _rigidbody2D;
     public PlayerBaseState CurrentState { get => _currentState; set => _currentState = value; }
     public bool IsGrounded => _isGrounded;
-    public bool JumpRequested { get; private set; }
+    public bool CanJump => _jumpBufferTimer > 0f;
     public float JumpForce => _jumpForce;
     public float RunSpeed => _runSpeed;
     public float RollSpeed => _rollSpeed;
-    public int JumpNumber => _jumpNumber;
-    public int CurrentJumpNumber
+    public int CurrentAirJumpNumber
     {
-        get => _currentJumpNumber;
-        set => _currentJumpNumber = value;
+        get => _currentAirJumpNumber;
+        set => _currentAirJumpNumber = value;
     }
-
+    public bool CanAirJump => _currentAirJumpNumber > 0 && _jumpBufferTimer > 0f;
+    public float DashSpeed => _dashSpeed;
+    public float DashDuration => _dashDuration;
+    public float GravityScale => _gravityScale;
+    public int CurrentDashNumber
+    {
+        get => _currentDashNumber;
+        set => _currentDashNumber = value;
+    }
+    public int WhenDashCooldown { get; set; }
+    public bool CanDash => Time.time >= _dashReadyTime && _isDashPressed && _currentDashNumber > 0;
+    
     public event Action<PlayerStates> OnAnimationChanged;
 
     private void Awake()
@@ -65,28 +86,35 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void OnEnable()
     {
-        _controller.OnJumpPressed += HandleJumpPressed;
+        _controller.OnJumpPressed += OnPressingJump;
         _controller.OnCrouchChanged += OnPressingCrouch;
+        _controller.OnDashPressed += OnPressingDash;
+        _controller.OnDashReleased += OnDashRelease;
     }
 
     private void Start()
     {
+        _rigidbody2D.gravityScale = _gravityScale; 
         _currentState = _states.Grounded();
         _currentState.EnterState();
-        _currentJumpNumber = _jumpNumber;
     }
 
     private void FixedUpdate()
     {
-        _jumpBufferTimer -= Time.fixedDeltaTime;
+        JumpBufferTimer();
         
         CheckGrounded();
         CheckCeiling();
         CanCrouch();
-        ProcessJumpCondition();
         _currentState.UpdateStates();
     }
-    
+
+    private void JumpBufferTimer()
+    {
+        if (_jumpBufferTimer < 0) _jumpBufferTimer = 0f;
+        _jumpBufferTimer -= Time.fixedDeltaTime;
+    }
+
     private void CheckGrounded()
     {
         RaycastHit2D hit = Physics2D.BoxCast(
@@ -128,14 +156,30 @@ public class PlayerStateMachine : MonoBehaviour
         else
             _isCrouching = false;
     }
-
-    private void ProcessJumpCondition() => JumpRequested = _currentJumpNumber > 0 && _jumpBufferTimer > 0f;
     
     private void OnPressingCrouch(bool crouch) => _crouchPressed = crouch;
 
-    private void HandleJumpPressed() => _jumpBufferTimer = _jumpBufferTime;
+    private void OnPressingJump() => _jumpBufferTimer = _jumpBufferTime;
+    
+    private void OnPressingDash() => _isDashPressed = true;
+    
+    private void OnDashRelease() => _isDashPressed = false;
     
     public void ConsumeJump() => _jumpBufferTimer = 0f;
+    
+    public void ResetAirJump() => _currentAirJumpNumber = _airJumpNumber;
+
+    public void StartDashCooldown()
+    {
+        if (WhenDashCooldown == _dashNumber)
+        {
+            _dashReadyTime = Time.time + _dashCooldown;
+            WhenDashCooldown = 0;
+        }
+        
+    }
+    
+    public void ResetDash() => _currentDashNumber = _dashNumber;
     
     public void SetAnimation(PlayerStates state) => OnAnimationChanged?.Invoke(state);
     
@@ -157,7 +201,9 @@ public class PlayerStateMachine : MonoBehaviour
     
     private void OnDisable()
     {
-        _controller.OnJumpPressed -= HandleJumpPressed;
+        _controller.OnJumpPressed -= OnPressingJump;
         _controller.OnCrouchChanged -= OnPressingCrouch;
+        _controller.OnDashPressed -= OnPressingDash;
+        _controller.OnDashReleased -= OnDashRelease;
     }
 }

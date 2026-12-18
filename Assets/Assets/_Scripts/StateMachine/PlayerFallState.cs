@@ -22,6 +22,8 @@ public class PlayerFallState : PlayerBaseState
             SetSubState(_Factory.Idle());
         else if (Mathf.Abs(_Ctx.Controller.MoveInput) > 0.01f)
             SetSubState(_Factory.Run());
+        else if (_Ctx.CanDash)
+            SwitchState(_Factory.Dash());
     }
     
     public override void UpdateState()
@@ -33,8 +35,10 @@ public class PlayerFallState : PlayerBaseState
     {
         if (_Ctx.IsGrounded)
             SwitchState(_Factory.Grounded());
-        else if (_Ctx.JumpRequested)
-            SwitchState(_Factory.Jump());
+        else if (_Ctx.CanAirJump)
+            SwitchState(_Factory.AirJump());
+        else if (_Ctx.CanDash)
+            SwitchState(_Factory.Dash());
     }
     
     public override void ExitState()

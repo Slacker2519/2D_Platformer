@@ -13,7 +13,8 @@ public class PlayerGroundedState : PlayerBaseState
         Debug.Log("Entered PlayerGroundedState");
         InitializeSubState();
         _CurrentSubState?.EnterState();
-        _Ctx.CurrentJumpNumber = _Ctx.JumpNumber;
+        _Ctx.ResetAirJump();
+        _Ctx.ResetDash();
     }
     
     public override void InitializeSubState()
@@ -35,10 +36,12 @@ public class PlayerGroundedState : PlayerBaseState
     
     public override void CheckSwitchStates()
     {
-        if (_Ctx.JumpRequested)
+        if (_Ctx.CanJump)
             SwitchState(_Factory.Jump());
         else if (!_Ctx.IsGrounded)
             SwitchState(_Factory.Fall());
+        else if (_Ctx.CanDash)
+            SwitchState(_Factory.Dash());
     }
     
     public override void ExitState()

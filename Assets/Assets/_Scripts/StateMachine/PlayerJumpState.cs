@@ -36,6 +36,10 @@ public class PlayerJumpState : PlayerBaseState
             SwitchState(_Factory.Fall());
         else if (Mathf.Abs(_Ctx.Rigidbody2D.linearVelocity.y) == 0f && _Ctx.IsGrounded)
             SwitchState(_Factory.Grounded());
+        else if (_Ctx.CanAirJump)
+            SwitchState(_Factory.AirJump());
+        else if (_Ctx.CanDash)
+            SwitchState(_Factory.Dash());
     }
     
     public override void ExitState()
@@ -47,7 +51,6 @@ public class PlayerJumpState : PlayerBaseState
 
     private void OnJump()
     {
-        _Ctx.CurrentJumpNumber -= 1;
         _Ctx.ConsumeJump();
         Vector2 v = _Ctx.Rigidbody2D.linearVelocity;
         _Ctx.Rigidbody2D.linearVelocity = new Vector2(v.x, _Ctx.JumpForce);

@@ -11,8 +11,6 @@ public class PlayerIdleState : PlayerBaseState
         PlayAnimation(PlayerStates.Idle);
     }
     
-    public override void InitializeSubState() { }
-    
     public override void UpdateState()
     {
         _Ctx.Rigidbody2D.linearVelocityX = 0f;
