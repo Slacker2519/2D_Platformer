@@ -13,6 +13,7 @@ public class PlayerGroundedState : PlayerBaseState
         Debug.Log("Entered PlayerGroundedState");
         InitializeSubState();
         _CurrentSubState?.EnterState();
+        _Ctx.CurrentJumpNumber = _Ctx.JumpNumber;
     }
     
     public override void InitializeSubState()

@@ -33,6 +33,8 @@ public class PlayerFallState : PlayerBaseState
     {
         if (_Ctx.IsGrounded)
             SwitchState(_Factory.Grounded());
+        else if (_Ctx.JumpRequested)
+            SwitchState(_Factory.Jump());
     }
     
     public override void ExitState()

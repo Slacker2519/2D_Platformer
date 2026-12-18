@@ -62,8 +62,6 @@ public abstract class PlayerBaseState
 
     protected void SwitchState(PlayerBaseState newState)
     {
-        if (newState == this) return;
-        
         ExitState();
         
         if (_isRootState) 

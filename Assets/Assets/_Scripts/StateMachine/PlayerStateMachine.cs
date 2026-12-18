@@ -28,6 +28,8 @@ public class PlayerStateMachine : MonoBehaviour
     private PlayerStateFactory _states;
     private float _applySpeed;
     private float _jumpBufferTimer;
+    private readonly int _jumpNumber = 2;
+    private int _currentJumpNumber;
     private bool _isGrounded;
     private bool _noCeiling;
     private bool _crouchPressed;
@@ -36,15 +38,20 @@ public class PlayerStateMachine : MonoBehaviour
     public bool IsCrouching => _isCrouching;
     private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
     private Vector2 _ceilingBoxSize => new Vector2(_ceilingCastWidth, _ceilingCastHeight);
-    public Vector2 Velocity => _rigidbody2D.linearVelocity;
     public Controller Controller => _controller;
     public Rigidbody2D Rigidbody2D => _rigidbody2D;
     public PlayerBaseState CurrentState { get => _currentState; set => _currentState = value; }
     public bool IsGrounded => _isGrounded;
-    public bool JumpRequested => _jumpBufferTimer > 0f;
+    public bool JumpRequested { get; private set; }
     public float JumpForce => _jumpForce;
     public float RunSpeed => _runSpeed;
     public float RollSpeed => _rollSpeed;
+    public int JumpNumber => _jumpNumber;
+    public int CurrentJumpNumber
+    {
+        get => _currentJumpNumber;
+        set => _currentJumpNumber = value;
+    }
 
     public event Action<PlayerStates> OnAnimationChanged;
 
@@ -66,6 +73,7 @@ public class PlayerStateMachine : MonoBehaviour
     {
         _currentState = _states.Grounded();
         _currentState.EnterState();
+        _currentJumpNumber = _jumpNumber;
     }
 
     private void FixedUpdate()
@@ -75,6 +83,7 @@ public class PlayerStateMachine : MonoBehaviour
         CheckGrounded();
         CheckCeiling();
         CanCrouch();
+        ProcessJumpCondition();
         _currentState.UpdateStates();
     }
     
@@ -119,6 +128,8 @@ public class PlayerStateMachine : MonoBehaviour
         else
             _isCrouching = false;
     }
+
+    private void ProcessJumpCondition() => JumpRequested = _currentJumpNumber > 0 && _jumpBufferTimer > 0f;
     
     private void OnPressingCrouch(bool crouch) => _crouchPressed = crouch;
 
