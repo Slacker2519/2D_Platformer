@@ -104,8 +104,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.4375}
-    newSize: {x: 1.5625, y: 1.4375}
+    oldSize: {x: 1.4375, y: 1.4375}
+    newSize: {x: 0.23, y: 0.23}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -212,6 +212,10 @@ MonoBehaviour:
   _dashDuration: 0.15
   _dashCooldown: 0.5
   _dashNumber: 2
+  _wallCheckOffset: 0.65
+  _wallCheckWidth: 0.1
+  _wallCheckHeight: 0.5
+  _yOffset: -0.3
 --- !u!1 &4692582863105168303
 GameObject:
   m_ObjectHideFlags: 0

@@ -37,6 +37,8 @@ public class PlayerAirJumpState : PlayerBaseState
             SwitchState(_Factory.Fall());
         else if (Mathf.Abs(_Ctx.Rigidbody2D.linearVelocity.y) == 0f && _Ctx.IsGrounded)
             SwitchState(_Factory.Grounded());
+        else if (_Ctx.IsWallTouched)
+            SwitchState(_Factory.WallGrab());
     }
 
     public override void ExitState()

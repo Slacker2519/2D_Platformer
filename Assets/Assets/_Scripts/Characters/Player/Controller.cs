@@ -6,8 +6,6 @@ public class Controller : MonoBehaviour
 {
     private PlayerInput _playerInput;
     
-    public float MoveInput { get; private set; }
-
     public event Action OnJumpPressed;
     public event Action<float> OnFaceDirectionChanged;
     public event Action<bool> OnCrouchChanged;
@@ -16,7 +14,9 @@ public class Controller : MonoBehaviour
 
     private int _facing = 1;
 
+    public float MoveInput { get; private set; }
     public int Facing => _facing;
+    public int MoveDirection => MoveInput > 0f ? 1 : MoveInput < 0f ? -1 : 0;
 
     private void Awake()
     {

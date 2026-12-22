@@ -40,6 +40,8 @@ public class PlayerJumpState : PlayerBaseState
             SwitchState(_Factory.AirJump());
         else if (_Ctx.CanDash)
             SwitchState(_Factory.Dash());
+        else if (_Ctx.IsWallTouched)
+            SwitchState(_Factory.WallGrab());
     }
     
     public override void ExitState()

@@ -45,10 +45,18 @@ public class PlayerStateMachine : MonoBehaviour
     private int _currentDashNumber;
     private float _dashReadyTime;
     private bool _isDashPressed;
+
+    [Header("Wall Grab")] 
+    [SerializeField] private float _wallCheckOffset = 0.6f;
+    [SerializeField] private float _wallCheckWidth;
+    [SerializeField] private float _wallCheckHeight;
+    [SerializeField] private float _yOffset;
+    private bool _isWallTouched;
     
     public bool IsCrouching => _isCrouching;
     private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
     private Vector2 _ceilingBoxSize => new Vector2(_ceilingCastWidth, _ceilingCastHeight);
+    private Vector2 _wallBoxSize => new Vector2(_wallCheckWidth, _wallCheckHeight);
     public Controller Controller => _controller;
     public Rigidbody2D Rigidbody2D => _rigidbody2D;
     public PlayerBaseState CurrentState { get => _currentState; set => _currentState = value; }
@@ -73,6 +81,7 @@ public class PlayerStateMachine : MonoBehaviour
     }
     public int WhenDashCooldown { get; set; }
     public bool CanDash => Time.time >= _dashReadyTime && _isDashPressed && _currentDashNumber > 0;
+    public bool IsWallTouched => _isWallTouched;
     
     public event Action<PlayerStates> OnAnimationChanged;
 
@@ -105,6 +114,7 @@ public class PlayerStateMachine : MonoBehaviour
         
         CheckGrounded();
         CheckCeiling();
+        CheckWall();
         CanCrouch();
         _currentState.UpdateStates();
     }
@@ -141,6 +151,20 @@ public class PlayerStateMachine : MonoBehaviour
         );
         
         _noCeiling = hit.collider == null;
+    }
+
+    private void CheckWall()
+    {
+        Vector2 dir = _controller.Facing > 0 ? Vector2.right :  Vector2.left;
+        
+        _isWallTouched = Physics2D.BoxCast(
+            new Vector3(transform.position.x, transform.position.y + _yOffset, transform.position.z), 
+            _wallBoxSize, 
+            0f, 
+            dir, 
+            _wallCheckOffset, 
+            _groundLayer
+        );
     }
 
     private void CanCrouch()
@@ -197,6 +221,16 @@ public class PlayerStateMachine : MonoBehaviour
             transform.position + Vector3.up * _ceilingCastOffset,
             _ceilingBoxSize
         );
+
+        // wallcheck cast
+        int facing = _controller != null ? _controller.Facing : 1;
+
+        Vector3 origin = new Vector3(transform.position.x, transform.position.y + _yOffset, transform.position.z);
+        Vector3 end = facing > 0 
+            ? origin + Vector3.right * _wallCheckOffset 
+            : origin + Vector3.left * _wallCheckOffset;
+
+        Gizmos.DrawWireCube(end, _wallBoxSize);
     }
     
     private void OnDisable()
