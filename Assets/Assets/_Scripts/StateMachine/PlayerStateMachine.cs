@@ -4,6 +4,7 @@ using UnityEngine.Serialization;
 
 public class PlayerStateMachine : MonoBehaviour
 {
+    #region Variables
     private Rigidbody2D _rigidbody2D;
     private Controller _controller;
     private PlayerBaseState _currentState;
@@ -52,7 +53,15 @@ public class PlayerStateMachine : MonoBehaviour
     [SerializeField] private float _wallCheckHeight;
     [SerializeField] private float _yOffset;
     private bool _isWallTouched;
+
+    [Header("Wall Jump")] [SerializeField, Range(0, 80)] 
+    private int _wallJumpAngle = 45;
+    [SerializeField] private float _wallJumpSpeed = 12f;
+    [SerializeField] private float _wallJumpLockTime = .15f;
+    [SerializeField] private float _airAcceleration = 50f;
+    #endregion
     
+    #region Getters & Setters
     public bool IsCrouching => _isCrouching;
     private Vector2 _groundBoxSize => new Vector2(_groundCheckSize, GroundCheckHeight);
     private Vector2 _ceilingBoxSize => new Vector2(_ceilingCastWidth, _ceilingCastHeight);
@@ -82,6 +91,13 @@ public class PlayerStateMachine : MonoBehaviour
     public int WhenDashCooldown { get; set; }
     public bool CanDash => Time.time >= _dashReadyTime && _isDashPressed && _currentDashNumber > 0;
     public bool IsWallTouched => _isWallTouched;
+    public int WallJumpAngle => _wallJumpAngle;
+    public float  WallJumpSpeed => _wallJumpSpeed;
+    public float WallJumpLockTime => _wallJumpLockTime;
+    public float AirAcceleration => _airAcceleration;
+    public int WallDir { get; set; }
+    public bool CanWallJump => _isWallTouched && _jumpBufferTimer > 0f;
+    #endregion
     
     public event Action<PlayerStates> OnAnimationChanged;
 
@@ -206,6 +222,8 @@ public class PlayerStateMachine : MonoBehaviour
     public void ResetDash() => _currentDashNumber = _dashNumber;
     
     public void SetAnimation(PlayerStates state) => OnAnimationChanged?.Invoke(state);
+
+    public void SetVelocityX(float x) => _rigidbody2D.linearVelocityX = x;
     
     private void OnDrawGizmosSelected()
     {

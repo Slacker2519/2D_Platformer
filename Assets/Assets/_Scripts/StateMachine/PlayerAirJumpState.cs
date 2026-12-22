@@ -50,6 +50,7 @@ public class PlayerAirJumpState : PlayerBaseState
     
     private void OnJump()
     {
+        _Ctx.ConsumeJump();
         Vector2 v = _Ctx.Rigidbody2D.linearVelocity;
         _Ctx.Rigidbody2D.linearVelocity = new Vector2(v.x, _Ctx.JumpForce);
     }

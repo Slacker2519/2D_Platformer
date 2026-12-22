@@ -13,7 +13,7 @@ public class PlayerIdleState : PlayerBaseState
     
     public override void UpdateState()
     {
-        _Ctx.Rigidbody2D.linearVelocityX = 0f;
+        _Ctx.SetVelocityX(0f);
         CheckSwitchStates();
     }
     

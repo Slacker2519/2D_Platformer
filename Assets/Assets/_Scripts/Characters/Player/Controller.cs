@@ -45,6 +45,12 @@ public class Controller : MonoBehaviour
             OnFaceDirectionChanged?.Invoke(_facing);
         }
     }
+    
+    public void SetFacing(int dir)
+    {
+        _facing = dir;
+        OnFaceDirectionChanged?.Invoke(dir);
+    }
 
     private void OnJump(InputAction.CallbackContext ctx) => OnJumpPressed?.Invoke();
     private void OnCrouchStart(InputAction.CallbackContext ctx) => OnCrouchChanged?.Invoke(true);

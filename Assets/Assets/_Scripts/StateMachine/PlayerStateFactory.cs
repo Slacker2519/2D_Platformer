@@ -13,6 +13,7 @@ public enum PlayerStates
     AirJump,
     Dash,
     WallGrab,
+    WallJump,
 }
 
 public class PlayerStateFactory
@@ -33,6 +34,7 @@ public class PlayerStateFactory
         _states[PlayerStates.AirJump] = new PlayerAirJumpState(_context, this);
         _states[PlayerStates.Dash] = new PlayerDashState(_context, this);
         _states[PlayerStates.WallGrab] = new PlayerWallGrabState(_context, this);
+        _states[PlayerStates.WallJump] = new PlayerWallJumpState(_context, this);
     }
 
     public PlayerBaseState Grounded()
@@ -83,5 +85,10 @@ public class PlayerStateFactory
     public PlayerBaseState WallGrab()
     {
         return _states[PlayerStates.WallGrab];
+    }
+
+    public PlayerBaseState WallJump()
+    {
+        return _states[PlayerStates.WallJump];
     }
 }
