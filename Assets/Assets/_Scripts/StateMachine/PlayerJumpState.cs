@@ -10,7 +10,6 @@ public class PlayerJumpState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entered PlayerJumpState");
         InitializeSubState();
         _CurrentSubState?.EnterState();
         OnJump();
@@ -46,7 +45,6 @@ public class PlayerJumpState : PlayerBaseState
     
     public override void ExitState()
     {
-        Debug.Log("Exited PlayerJumpState");
         _CurrentSubState?.ExitState();
         _CurrentSubState = null;
     }

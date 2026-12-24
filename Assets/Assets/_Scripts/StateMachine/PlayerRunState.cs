@@ -7,7 +7,6 @@ public class PlayerRunState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entering PlayerRunState");
         PlayAnimation(PlayerStates.Run);
     }
     
@@ -31,8 +30,5 @@ public class PlayerRunState : PlayerBaseState
             SwitchState(_Factory.Idle());
     }
     
-    public override void ExitState()
-    {
-        Debug.Log("Exited PlayerRunState");
-    }
+    public override void ExitState() { }
 }

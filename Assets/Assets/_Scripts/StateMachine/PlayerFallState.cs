@@ -10,7 +10,6 @@ public class PlayerFallState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entered PlayerFallState");
         InitializeSubState();
         _CurrentSubState?.EnterState();
         PlayAnimation(PlayerStates.Fall);
@@ -45,7 +44,6 @@ public class PlayerFallState : PlayerBaseState
     
     public override void ExitState()
     {
-        Debug.Log("Exited PlayerFallState");
         _CurrentSubState?.ExitState();
         _CurrentSubState =  null;
     }

@@ -7,7 +7,6 @@ public class PlayerIdleState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entering PlayerIdleState");
         PlayAnimation(PlayerStates.Idle);
     }
     
@@ -27,8 +26,5 @@ public class PlayerIdleState : PlayerBaseState
             SwitchState(_Factory.Roll());
     }
     
-    public override void ExitState()
-    {
-        Debug.Log("Exited PlayerIdleState");
-    }
+    public override void ExitState() { }
 }

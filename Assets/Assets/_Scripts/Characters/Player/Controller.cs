@@ -17,6 +17,7 @@ public class Controller : MonoBehaviour
     public float MoveInput { get; private set; }
     public int Facing => _facing;
     public int MoveDirection => MoveInput > 0f ? 1 : MoveInput < 0f ? -1 : 0;
+    public float LookInput { get; private set; }
 
     private void Awake()
     {
@@ -37,6 +38,7 @@ public class Controller : MonoBehaviour
     private void Update()
     {
         MoveInput = _playerInput.Player.Move.ReadValue<float>();
+        LookInput = _playerInput.Player.LookUpDown.ReadValue<float>();
 
         int dir = MoveInput > 0.01f ? 1 : MoveInput < -0.01f ? -1 : 0;
         if (dir != 0 && dir != _facing)

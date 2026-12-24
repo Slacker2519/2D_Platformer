@@ -10,7 +10,6 @@ public class PlayerWallGrabState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Enter PlayerWallGrabState");
         _Ctx.WallDir = _Ctx.Controller.Facing;
         _Ctx.Rigidbody2D.linearVelocity = Vector2.zero;
         _Ctx.Rigidbody2D.gravityScale = 0;
@@ -34,7 +33,6 @@ public class PlayerWallGrabState : PlayerBaseState
 
     public override void ExitState()
     {
-        Debug.Log("Exit PlayerWallGrabState");
         _Ctx.Rigidbody2D.gravityScale = _Ctx.GravityScale;
     }
 }

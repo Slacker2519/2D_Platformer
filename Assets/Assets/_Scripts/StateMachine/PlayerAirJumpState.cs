@@ -10,7 +10,6 @@ public class PlayerAirJumpState : PlayerBaseState
 
     public override void EnterState()
     {
-        Debug.Log(("Entered PlayerAirJumpState"));
         InitializeSubState();
         _CurrentSubState?.EnterState();
         _Ctx.CurrentAirJumpNumber -= 1;
@@ -43,7 +42,6 @@ public class PlayerAirJumpState : PlayerBaseState
 
     public override void ExitState()
     {
-        Debug.Log("Exited PlayerAirJumpState");
         _CurrentSubState?.ExitState();
         _CurrentSubState = null;
     }

@@ -10,7 +10,6 @@ public class PlayerGroundedState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entered PlayerGroundedState");
         InitializeSubState();
         _CurrentSubState?.EnterState();
         _Ctx.ResetAirJump();
@@ -46,7 +45,6 @@ public class PlayerGroundedState : PlayerBaseState
     
     public override void ExitState()
     {
-        Debug.Log("Exited PlayerGroundedState");
         _CurrentSubState?.ExitState();
         _CurrentSubState = null;
     }

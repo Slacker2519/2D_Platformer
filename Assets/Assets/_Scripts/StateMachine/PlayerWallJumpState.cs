@@ -13,8 +13,6 @@ public class PlayerWallJumpState : PlayerBaseState
 
     public override void EnterState()
     {
-        Debug.Log("Enter PlayerWallJumpState");
-        
         _wallDir = _Ctx.WallDir;
         _Ctx.ConsumeJump();
         _lockEndTime = Time.time + _Ctx.WallJumpLockTime;
@@ -54,10 +52,7 @@ public class PlayerWallJumpState : PlayerBaseState
             SwitchState(_Factory.WallGrab());
     }
 
-    public override void ExitState()
-    {
-        Debug.Log("Exit PlayerWallJumpState");
-    }
+    public override void ExitState() { }
     
     private Vector2 WallJumpDirection()
     {

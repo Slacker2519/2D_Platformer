@@ -7,7 +7,6 @@ public class PlayerCrouchState : PlayerBaseState
     
     public override void EnterState()
     {
-        Debug.Log("Entering PlayerCrouchState");
         PlayAnimation(PlayerStates.Crouch);
     }
     
@@ -27,8 +26,5 @@ public class PlayerCrouchState : PlayerBaseState
             SwitchState(_Factory.Idle());
     }
     
-    public override void ExitState()
-    {
-        Debug.Log("Exit PlayerCrouchState");
-    }
+    public override void ExitState() { }
 }

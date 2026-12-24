@@ -53,7 +53,6 @@ public class PlayerVisual : MonoBehaviour
 
     private void StartAfterImage()
     {
-        print("start dash effect");
         _particleSystemRenderer.flip = new Vector3(_spriteRenderer.flipX ? 1f : 0f, 0f, 0f);
         _particleSystem.Play();
     }

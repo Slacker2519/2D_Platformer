@@ -12,8 +12,6 @@ public class PlayerDashState : PlayerBaseState
 
     public override void EnterState()
     {
-        Debug.Log("Entered PlayerDashState");
-
         SetupDash();
     }
 
@@ -35,7 +33,6 @@ public class PlayerDashState : PlayerBaseState
 
     public override void ExitState()
     {
-        Debug.Log("Exited PlayerDashState");
         _Ctx.StartDashCooldown();
         _Ctx.Rigidbody2D.linearVelocityX = 0f;
         _Ctx.Rigidbody2D.gravityScale = _Ctx.GravityScale;
